@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanju Meha, Its all about me!</title>
+<meta name="description" content="Sanju Meha, a friendly UI/UX designer and frontend developer in Chennai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2D3A47;--bg:#FFF7E6;--pink:#F7C8D3;--mint:#C9D3B2;--sky:#C4CFDB;--butter:#F3DDB0;--lilac:#E8BFC5;--mute:#4F5C69;--rose-d:#8A4651;--rose:#B46A72;--sage:#A8B58A}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:400 16px/1.65 Nunito,sans-serif;background:var(--bg);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--pink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3{font-family:Outfit,sans-serif;font-weight:500;margin:0;line-height:1.05}
+.wrap{width:min(1100px,calc(100% - 36px));margin:auto}
+.card{border:2px solid var(--ink);border-radius:28px;box-shadow:4px 4px 0 var(--ink);background:#fff;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translate(-2px,-4px);box-shadow:5px 7px 0 var(--ink)}
+
+/* nav */
+.nav{position:sticky;top:14px;z-index:40;width:max-content;max-width:calc(100% - 24px);margin:14px auto 0;display:flex;gap:4px;padding:6px;background:#fff;border:2px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 var(--ink)}
+.nav a{padding:8px 16px;border-radius:999px;font-weight:700;font-size:14px;transition:.2s}
+.nav a:hover{background:var(--butter)}.nav a:nth-child(2):hover{background:var(--mint)}.nav a:nth-child(3):hover{background:var(--sky)}.nav a:nth-child(4):hover{background:var(--pink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:60px 0 40px}
+.pill{display:inline-block;background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:700;font-size:14px;margin-bottom:20px}
+.hero h1{font-size:clamp(38px,5.6vw,68px);letter-spacing:-.01em}
+.hero h1 span{display:inline-block;background:var(--pink);border:2px solid var(--ink);border-radius:22px;padding:0 .18em;box-shadow:3px 3px 0 var(--ink)}
+.hero p{font-size:18px;color:var(--mute);max-width:490px;margin:24px 0 28px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;font-weight:700;border:2px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 var(--ink);transition:.2s;background:#fff}
+.btn.fill{background:var(--butter)}.btn:hover{transform:translate(-2px,-3px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.friend{position:relative;display:grid;place-items:center;min-height:380px}
+.blob{position:absolute;inset:6% 4%;background:var(--sky);border:2px solid var(--ink);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;box-shadow:4px 4px 0 var(--ink)}
+.mascot{position:relative;width:230px;cursor:pointer;background:none;border:0;padding:0;animation:bob 3.2s ease-in-out infinite}
+.mascot svg{width:100%;display:block;overflow:visible}
+.mascot:active{transform:scale(.94)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.say{position:absolute;left:-4px;top:2%;max-width:200px;background:#fff;border:2px solid var(--ink);border-radius:22px 22px 22px 4px;padding:9px 15px;font-weight:700;font-size:15px;box-shadow:2px 2px 0 var(--ink);z-index:2;}
+.me{position:absolute;right:0;bottom:2%;width:112px;text-align:center;z-index:2;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:8px 8px 6px;box-shadow:2px 2px 0 var(--ink)}
+.avatar{width:84px;height:84px;margin:auto;border-radius:50%;overflow:hidden;border:2px solid var(--ink);background:var(--lilac);display:grid;place-items:center;font:500 28px Outfit}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.me small{display:block;font-weight:700;font-size:12px;margin-top:4px}
+
+/* sections */
+.sec{padding:72px 0 8px}
+.sec h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.01em}
+.sec h2 i{font-style:normal;color:var(--rose)}
+.sub{color:var(--mute);margin:8px 0 34px;font-size:18px}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.proj{padding:22px;display:flex;flex-direction:column;gap:12px}
+.ico{width:64px;height:64px;border:2px solid var(--ink);border-radius:50% 50% 50% 14px;display:grid;place-items:center;font:500 26px Outfit;background:#fff}
+.proj h3{font-size:23px}.proj p{margin:0;color:var(--ink);opacity:.82;font-size:16px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}.tags span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 11px;font-size:13px;font-weight:700}
+.links{display:flex;gap:16px;font-weight:700;font-size:15px}.links a{border-bottom:2px solid var(--ink)}.links a:hover{background:#fff}
+.p1{background:var(--pink)}.p2{background:var(--mint)}.p3{background:var(--sky)}.p4{background:var(--butter)}.p5{background:var(--lilac)}.p6{background:#ffd2c2}
+
+/* toolkit */
+.kit{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.kit .card{padding:30px}.kit h3{font-size:30px;margin-bottom:18px}
+.bubbles{display:flex;gap:10px;flex-wrap:wrap}
+.bubbles span{padding:8px 16px;border:2px solid var(--ink);border-radius:999px;font-weight:700;background:#fff;transition:.2s;cursor:default}
+.bubbles span:hover{transform:translateY(-4px);background:var(--butter)}
+.quote{margin-top:26px;background:var(--ink);color:#fff;border-radius:28px;padding:34px;font:500 clamp(20px,2.5vw,29px)/1.15 Outfit;text-align:center}
+.quote b{color:var(--butter);font-weight:600}
+
+/* proof */
+.proof{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:start}
+.badge{padding:22px 24px;margin-bottom:22px}
+.badge:nth-child(1){background:var(--butter);}.badge:nth-child(2){background:var(--mint);}
+.badge small{font-weight:700;opacity:.85}.badge h3{font-size:24px;margin:6px 0 4px}.badge p{margin:0;font-size:15px}
+.certs{padding:8px 24px}
+.cert{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:2.5px dashed #d8c4e6}
+.cert:last-child{border:0}.cert b{display:block;font-weight:700;line-height:1.25}.cert small{color:var(--mute);font-size:14px}
+.cert a{align-self:center;background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:3px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.cert a:hover{background:var(--butter)}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px;position:relative}
+.path:before{content:"";position:absolute;left:5%;right:5%;top:22px;border-top:4px dotted var(--ink);opacity:.35}
+.step{position:relative;text-align:center;padding:0 6px}
+.step i{display:grid;place-items:center;width:46px;height:46px;margin:0 auto 10px;background:var(--butter);border:2px solid var(--ink);border-radius:50%;font-style:normal;font-size:20px;position:relative}
+.step:nth-child(2) i{background:var(--pink)}.step:nth-child(3) i{background:var(--mint)}.step:nth-child(4) i{background:var(--sky)}
+.step b{font:500 24px Outfit}.step p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+
+/* contact */
+.contact{margin:90px 0 20px;background:var(--pink);padding:56px 40px;text-align:center;position:relative}
+.contact:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
+.contact h2{font-size:clamp(30px,5vw,58px);letter-spacing:-.01em;max-width:820px;margin:0 auto 26px}
+.mail{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:14px 28px;font:500 clamp(18px,2.4vw,28px) Outfit;box-shadow:3px 3px 0 var(--ink);transition:.2s}
+.mail:hover{background:var(--butter);transform:translate(-2px,-3px)}
+.soc{display:flex;gap:22px;justify-content:center;margin-top:24px;font-weight:700}.soc a{border-bottom:2px solid var(--ink)}
+footer{text-align:center;padding:20px 0 40px;color:var(--mute);font-size:14px;font-weight:600}
+
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:36px}.friend{min-height:340px}
+ .work,.kit,.proof{grid-template-columns:1fr}.path{grid-template-columns:1fr 1fr;row-gap:28px}.path:before{display:none}
+ .contact{padding:44px 22px}.nav a{padding:8px 11px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.tool{padding:32px;background:var(--lilac);transition:background .35s}.tool:hover{transform:none;box-shadow:4px 4px 0 var(--ink)}
+.tool[data-mode=build]{background:var(--mint)}
+.mode{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.lbl{font:500 22px Outfit;opacity:.4;cursor:pointer;transition:opacity .2s}.lbl.on{opacity:1}
+.sw{position:relative;width:78px;height:42px;border:2px solid var(--ink);border-radius:999px;background:#fff;cursor:pointer;padding:0;box-shadow:2px 2px 0 var(--ink)}
+.sw i{position:absolute;top:3px;left:3px;width:30px;height:30px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);transition:transform .3s,background .3s}
+.sw[aria-checked=true] i{transform:translateX(36px);background:var(--butter)}
+.tgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:start}
+.tgrid.pop>*{animation:pop .35s ease both}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.tgrid h3{font-size:27px;margin-bottom:8px}.tgrid p{margin:0 0 18px;font-size:18px;color:var(--mute)}
+.tgrid h4{font:500 17px Outfit;margin:0 0 12px}
+.mp{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px 16px;margin-bottom:12px}.mp b{display:block}.mp span{font-size:14px;color:var(--mute)}
+.hk{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hk .badge{margin:0}.hk .badge:nth-child(3){background:var(--sky);}
+.certgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.cbox{padding:18px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.cbox:nth-child(6n+1){background:var(--pink)}.cbox:nth-child(6n+2){background:var(--mint)}.cbox:nth-child(6n+3){background:var(--sky)}.cbox:nth-child(6n+4){background:var(--butter)}.cbox:nth-child(6n+5){background:var(--lilac)}.cbox:nth-child(6n){background:#ffd2c2}
+.cbox small{font-weight:700;font-size:12px;opacity:.85}.cbox h3{font-size:19px;line-height:1.15}
+.cbox a{margin-top:auto;align-self:flex-start;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:2px 13px;font-weight:700;font-size:13px}
+.cbox a:hover{background:var(--butter)}
+@media(max-width:900px){.tgrid,.hk{grid-template-columns:1fr}.certgrid{grid-template-columns:1fr 1fr}.tool{padding:24px}.nav a{padding:7px 8px;font-size:12px}}
+@media(max-width:520px){.certgrid{grid-template-columns:1fr}}
+
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.b{display:inline-block;padding:8px 17px;border:2px solid var(--ink);border-radius:999px;font:700 14px Nunito,sans-serif;background:#fff;color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:.2s}
+.b:hover{transform:translate(-1px,-2px);box-shadow:2px 2px 0 var(--ink)}.b.go{background:var(--ink);color:#fff}
+.b.off{opacity:.45;cursor:not-allowed;box-shadow:none}.b.off:hover{transform:none}
+dialog{border:2px solid var(--ink);border-radius:28px;padding:0;width:min(580px,calc(100% - 32px));background:var(--bg);color:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+dialog::backdrop{background:rgba(45,58,71,.5);backdrop-filter:blur(3px)}
+dialog[open]{animation:dlg .25s ease}@keyframes dlg{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.dlg{padding:30px}.dlg .top{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.dlg small{font-weight:700;color:var(--rose-d);font-size:13px}.dlg h3{font-size:30px;margin:2px 0 14px}
+.dlg p{margin:0 0 18px;font-size:17px;color:var(--mute)}.dlg h4{font:500 16px Outfit;margin:0 0 10px}
+.x{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:18px;cursor:pointer}.x:hover{background:var(--pink)}
+.feat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.feat span{background:var(--mint);border:2px solid var(--ink);border-radius:999px;padding:3px 13px;font-size:14px;font-weight:600}
+.dlg .tags{margin:0 0 22px}.dlg .tags span{background:var(--butter)}
+
+.portrait{position:relative;width:min(100%,300px);justify-self:center}
+.portrait:before{content:"";position:absolute;inset:18px -14px -14px 18px;background:var(--sky);border:2px solid var(--ink);border-radius:30px;z-index:0}
+.pframe{position:relative;z-index:1;aspect-ratio:4/5;border:2px solid var(--ink);border-bottom:0;border-radius:28px 28px 0 0;overflow:hidden;background:var(--pink)}
+.pframe .ph{position:absolute;inset:0;display:grid;place-items:center;font:500 64px Outfit;color:var(--ink);opacity:.5}
+.pframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.pcap{position:relative;z-index:1;background:#fff;border:2px solid var(--ink);border-radius:0 0 28px 28px;padding:16px 20px 18px;display:grid;gap:2px}
+.pcap b{font:500 22px Outfit}.pcap span{font-size:14px;color:var(--mute);font-weight:600}.pcap small{font-size:13px;color:var(--rose-d);font-weight:700}
+@media(max-width:900px){.portrait{width:min(100%,260px);margin-top:10px}}
+
+body{position:relative}
+body:before{content:"";position:absolute;inset:0 0 auto 0;height:820px;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(180,106,114,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(180,106,114,.12) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:linear-gradient(#000 30%,transparent);mask-image:linear-gradient(#000 30%,transparent)}
+.card{box-shadow:3px 3px 0 var(--ink)}.card:hover{transform:translateY(-3px);box-shadow:5px 6px 0 var(--ink)}
+.nlinks{display:flex;gap:2px}.nbrand,.navbtn{display:none}
+.step{text-align:left}.step i{width:16px;height:16px;margin:0 0 12px;background:var(--pink)}
+.step:last-child i{background:var(--ink)}.path:before{left:0;right:0;top:7px}
+@media(max-width:700px){
+ .nav{width:calc(100% - 24px);flex-wrap:wrap;justify-content:space-between;align-items:center;border-radius:22px;padding:6px 6px 6px 18px}
+ .nbrand{display:block;font:500 17px Outfit}
+ .navbtn{display:block;border:2px solid var(--ink);background:var(--pink);border-radius:999px;padding:6px 16px;font:700 14px Nunito,sans-serif;cursor:pointer}
+ .nlinks{display:none;flex-direction:column;width:100%;padding:8px 0 4px;gap:0}
+ .nav.open .nlinks{display:flex}.nlinks a{padding:11px 12px;font-size:15px;border-radius:12px}
+}
+
+.band{position:relative;padding-bottom:72px;background:var(--bandc);box-shadow:0 0 0 100vmax var(--bandc);clip-path:inset(0 -100vmax)}
+#about{--bandc:#FBEED6}#toolkit{--bandc:#E7EDF3}#certificates{--bandc:#FBE6EA}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:start}
+.about h2{margin-bottom:18px}.about p{margin:0 0 14px;font-size:17px;color:var(--mute)}
+.facts{display:grid;gap:12px}.facts div{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px 20px;display:flex;align-items:baseline;gap:12px}
+.facts b{font:500 34px Outfit}.facts span{color:var(--mute);font-weight:600}
+.jh{font-size:22px;margin:54px 0 -22px}
+.work{grid-template-columns:repeat(6,1fr)}
+.work .proj{grid-column:span 2}.work .proj:nth-child(n+5){grid-column:span 3}
+.fp{grid-column:1/-1;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;padding:34px;align-items:center}
+.fp h3{font-size:clamp(28px,3.4vw,40px);margin:12px 0 10px}.fp p{margin:0 0 16px;color:var(--ink);opacity:.82;font-size:17px}
+.fp .tags{margin-bottom:16px}
+.flag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:3px 14px;font-size:13px;font-weight:700}
+.fvis{position:relative;border:2px solid var(--ink);border-radius:20px;overflow:hidden;aspect-ratio:16/11;background:#fff}
+.fvis svg,.fvis img{position:absolute;inset:0;width:100%;height:100%}.fvis img{object-fit:cover}
+.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border:2px solid var(--ink);border-radius:14px;background:#fff}
+
+@media(max-width:900px){
+ .about{grid-template-columns:1fr;gap:24px}.facts{grid-template-columns:repeat(3,1fr)}.facts div{flex-direction:column;gap:0;padding:12px 14px}
+ .work{grid-template-columns:1fr}.work .proj,.work .proj:nth-child(n+5),.fp{grid-column:auto}
+ .fp{grid-template-columns:1fr;padding:22px;gap:22px}
+}
+
+/* resume + about-me */
+.btn.dl{background:var(--mint)}
+.nav a.rs{background:var(--butter);border:2px solid var(--ink);padding:6px 14px;margin-left:4px}
+.nav a.rs:hover{background:var(--pink)}
+.more{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;margin-top:44px;align-items:stretch}
+.more .me-card{padding:30px}
+.more h3{font-size:28px;margin-bottom:14px}
+.more p{margin:0 0 14px;font-size:17px;color:var(--mute)}
+.rows{margin-top:18px}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:2.5px dashed #e3cfa8}
+.rows div:last-child{border:0}
+.rows span{color:var(--mute);font-weight:600}.rows b{font-weight:700;text-align:right}
+.rows .open{color:#3f6b2f}
+.resume-card{padding:30px;background:var(--pink);display:flex;flex-direction:column;gap:12px}
+.resume-card:hover{transform:translateY(-3px)}
+.resume-card .doc{width:54px;height:66px;background:#fff;border:2px solid var(--ink);border-radius:8px 18px 8px 8px;box-shadow:2px 2px 0 var(--ink);display:grid;align-content:center;gap:6px;padding:0 10px}
+.resume-card .doc i{display:block;height:4px;border-radius:4px;background:var(--ink);opacity:.8}
+.resume-card .doc i:nth-child(2){width:70%}.resume-card .doc i:nth-child(3){width:85%}
+.resume-card h3{margin:4px 0 0}
+.resume-card p{margin:0;color:var(--ink);opacity:.82;font-size:16px}
+.resume-card .acts{margin-top:auto}
+@media(max-width:900px){.more{grid-template-columns:1fr}.nav a.rs{padding:7px 8px;margin-left:0}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav" aria-label="Sections"><span class="nbrand">Sanju Meha</span><button class="navbtn" id="navbtn" aria-expanded="false" aria-controls="nlinks">Menu</button><div class="nlinks" id="nlinks"><a href="#top">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#toolkit">Toolkit</a><a href="#hackathons">Hackathons</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a><a class="rs" href="sgsm resume.pdf" target="_blank" rel="noopener">Resume</a></div></nav>
+
+<div class="wrap">
+<section class="hero" id="top">
+ <div>
+  <h1>Hi, I’m <span>Sanju Meha</span>! I make friendly interfaces.</h1>
+  <p>I’m a UI/UX Designer and Frontend Developer. I design in Figma, build in React, and love turning messy ideas into things that feel simple and kind to use.</p>
+  <div class="btns"><a class="btn fill" href="#work">See my work</a><a class="btn" href="#contact">Say hello</a></div>
+ </div>
+ <div class="portrait">
+  <div class="pframe">
+   <span class="ph">SM</span>
+   <img src="sanju.jpg" alt="Portrait of Sanju Meha" onerror="this.remove()">
+  </div>
+  <div class="pcap"><b>SG.Sanju Meha</b><span>UI/UX Designer &amp; Frontend Developer</span><small>Chennai, India</small></div>
+ </div>
+</section>
+
+<section class="sec band" id="about">
+ <div class="about">
+  <div><h2>Between the Figma file and the browser.</h2>
+   <p>I’m a final-year Computer Science Engineering student who works across UI/UX design and frontend development.</p>
+   <p>My projects range from AI-powered websites and mobile concepts to practical web tools, and I enjoy taking an idea from first wireframe to a working interface.</p></div>
+  <div class="facts"><div><b>3+</b><span>projects</span></div><div><b>2</b><span>hackathons</span></div><div><b>6</b><span>certificates</span></div></div>
+ </div>
+ <div class="more">
+  <div class="card me-card">
+   <h3>A little more about me</h3>
+   <p>I love designing interfaces that are not only visually attractive but also simple, meaningful and easy to use. I enjoy working on app designs, website interfaces, user flows and interactive experiences that feel smooth and engaging.</p>
+   <p>When I’m not designing or building, I’m exploring new UI trends, improving my portfolio projects, taking part in hackathons and creating AI-powered product ideas like Velora and Miralook.</p>
+   <div class="rows">
+    <div><span>Location</span><b>Chennai, India</b></div>
+    <div><span>Education</span><b>B.E. Computer Science and Engineering</b></div>
+    <div><span>Focus</span><b>UI/UX · Frontend · Full-Stack · AI apps</b></div>
+    <div><span>Availability</span><b class="open">Open to internships & Job Opportunities ✓</b></div>
+   </div>
+  </div>
+  <div class="card resume-card" id="resume">
+   <div class="doc" aria-hidden="true"><i></i><i></i><i></i></div>
+   <h3>My resume</h3>
+   <p>Education, projects, skills and certificates, all on one page.</p>
+   <div class="acts">
+    <a class="b go" href="sgsm resume.pdf" download>Download PDF ↓</a>
+    <a class="b" href="sgsm resume.pdf" target="_blank" rel="noopener">View online</a>
+   </div>
+  </div>
+ </div>
+
+ <h3 class="jh">My journey</h3>
+ <div class="path">
+  <div class="step"><i></i><b>2024</b><p>Web development, design and Product thinking.</p></div>
+  <div class="step"><i></i><b>2025</b><p>UI/UX, AI concepts, Power BI and practical projects.</p></div>
+  <div class="step"><i></i><b>2026</b><p>Hackathons, live products and deeper frontend work.</p></div>
+  <div class="step"><i></i><b>2027</b><p>Turning projects into real industry experience.</p></div>
+ </div>
+</section>
+
+<section class="sec" id="work">
+ <h2>Things I’ve made</h2>
+ <p class="sub">Open a concept to see the idea behind each project, or jump straight to the demo.</p>
+ <div class="work">
+  <article class="card fp p2">
+   <div><span class="flag">Featured project</span><h3>MapMyMemoir</h3>
+   <p>A location-based journaling experience that turns memories into a visual map. Built with React and Firebase, and selected to the Technology Infusion Grand Challenge at La Trobe University.</p>
+  <div class="acts"><button class="b" data-id="mapmy">Concept</button> <a class="b go" href="https://map-my-memoir-1.onrender.com/" target="_blank" rel="noopener">Live demo ↗</a></div></div>
+   <div class="fvis"><svg viewBox="0 0 320 220" aria-hidden="true"><rect width="320" height="220" rx="16" fill="#fff"/><path d="M0 150C80 120 140 190 320 120" stroke="#C4CFDB" stroke-width="14" fill="none"/><path d="M60 0C90 80 150 90 170 220" stroke="#F3DDB0" stroke-width="10" fill="none"/><path d="M200 70c0 22-26 48-26 48s-26-26-26-48a26 26 0 0 1 52 0z" fill="#B46A72" stroke="#2D3A47" stroke-width="2"/><circle cx="174" cy="70" r="9" fill="#fff"/></svg><img src="images/mapmy.png" alt="MapMyMemoir screenshot" onerror="this.remove()"></div>
+  </article>
+  <article class="card proj p1"><img class="thumb" src="velora.png" alt="Velora screenshot" onerror="this.remove()"><h3>Velora</h3><p>An AI-powered career platform with resume analysis, ATS optimization, skill-gap analysis and interview preparation.</p><div class="acts"><button class="b" data-id="velora">Concept</button> <a class="b go" href="https://sanjumeha19.github.io/VELORA/" target="_blank" rel="noopener">Live demo ↗</a></div></article>
+  <article class="card proj p3"><img class="thumb" src="career.png" alt="Career Musketeer screenshot" onerror="this.remove()"><h3>Career Musketeer</h3><p>A career guidance app concept from the CMR Hackathon, top 100 nationally.</p><div class="acts"><button class="b" data-id="career">Concept</button><a class="b go" href="https://github.com/sanjumeha19/Career_Guidance-App" target="_blank" rel="noopener">View code ↗</a></div></article>
+  <article class="card proj p4"><img class="thumb" src="miralook.png" alt="MiraLook screenshot" onerror="this.remove()"><h3>MiraLook</h3><p>An AI-powered fashion platform with personalized outfit recommendations and personalized styling advice.</p><div class="acts"><button class="b" data-id="miralook">Concept</button><a class="b go" href="https://github.com/sanjumeha19/MiraLook-AI-Fashion-Chatbot" target="_blank" rel="noopener">View code ↗</a></div></article>
+  <article class="card proj p5"><img class="thumb" src="bmi.jpeg" alt="BMI Calculator screenshot" onerror="this.remove()"><h3>BMI Calculator & Diet Plan</h3><p>A web tool that combines BMI calculation with a simple diet-plan experience.</p><div class="tags"><div class="acts"><button class="b" data-id="bmi">Concept</button> <a class="b go" href="https://sanjumeha19.github.io/BMI-Calculator-and-Diet-Plan/" target="_blank" rel="noopener">Live demo ↗</a></div></article>
+  <article class="card proj p6"><img class="thumb" src="chatbot.jpeg" alt="EcoGuide AI screenshot" onerror="this.remove()"><h3>EcoGuide AI</h3><p>A conversational chatbot that gives simple sustainability advice based on weather and daily activities.</p><div class="acts"><button class="b" data-id="eco">Concept</button> <a class="b go" href="https://creator.voiceflow.com/share/6968f2a4b160203a17c1561f/development" target="_blank" rel="noopener">Live demo ↗</a></div></article>
+ </div>
+</section>
+
+<section class="sec band" id="toolkit">
+ <h2>My toolkit</h2>
+ <p class="sub">Flip the switch to see my design side or my build side.</p>
+ <div class="card tool" id="tool" data-mode="design">
+  <div class="mode">
+   <span class="lbl on" data-m="design">Design</span>
+   <button class="sw" id="sw" role="switch" aria-checked="false" aria-label="Switch between design and build"><i></i></button>
+   <span class="lbl" data-m="build">Build</span>
+  </div>
+  <div class="tgrid" id="tbody"></div>
+ </div>
+ <div class="quote">Think with purpose. <b>Design with intention.</b> Create with impact.</div>
+</section>
+
+<section class="sec" id="hackathons">
+ <h2>Hackathons</h2>
+ <p class="sub">Built under pressure, with great teammates.</p>
+ <div class="hk">
+  <div class="card badge"><small>May 2026 ·  qualified upto 3 rounds</small><h3>Technology Infusion Grand Challenge</h3><p>La Trobe University, Australia  MapMyMemoir · Online</p></div>
+  <div class="card badge"><small>Jan 2026 · Top 100 nationally</small><h3>CMR Hackathon</h3><p>CMR College, Hyderabad <br> Career Musketeer · On-site</p></div>
+  <div class="card badge"><small>What I learned</small><h3>Fast feedback wins.</h3><p>Prototype quickly, listen carefully and keep the team moving toward something usable.</p></div>
+ </div>
+</section>
+
+<section class="sec band" id="certificates">
+ <h2>Certificates</h2>
+ <p class="sub">Courses I’ve completed along the way.</p>
+ <div class="certgrid"><div class="card cbox"><small>Microsoft · 2026–27</small><h3>Azure Developer Associate</h3><a href="Microsoft Learn.pdf" target="_blank">View proof</a></div><div class="card cbox"><small>NPTEL · 2025</small><h3>Introduction to Internet of Things</h3><a href="Introduction to IOT.pdf" target="_blank">View proof</a></div><div class="card cbox"><small>NPTEL · 2025</small><h3>Privacy &amp; Security in Online Social Media</h3><a href="Privacy and Security in Online Social Media.pdf" target="_blank">View proof</a></div><div class="card cbox"><small>Simplilearn · 2025</small><h3>Power BI</h3><a href="Power BI.pdf" target="_blank">View proof</a></div><div class="card cbox"><small>Simplilearn · 2025</small><h3>Graphic Design &amp; UI/UX</h3><a href="Graphic Design,Basic UI and UX.pdf" target="_blank">View proof</a></div><div class="card cbox"><small>Coursera · 2024</small><h3>Business Analysis &amp; Process Management</h3><a href="BUISNESS MANAGEMENT AND PROJECT ANALYSIS.pdf" target="_blank">View proof</a></div></div>
+</section>
+
+<section class="card contact" id="contact">
+ <h2>Let’s make something useful together!</h2>
+ <a class="mail" target="_blank" href="mailto:sanjumeha19@gmail.com">sanjumeha19@gmail.com</a>
+ <div class="soc"><a href="https://www.linkedin.com/in/sanjumeha/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/sanjumeha19" target="_blank" rel="noopener">GitHub</a></div>
+</section>
+<footer>© 2026 Sanju Meha · Chennai, India</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dTitle"><div class="dlg">
+ <div class="top"><div><small id="dTag"></small><h3 id="dTitle"></h3></div><button class="x" id="dClose" aria-label="Close">✕</button></div>
+ <p id="dText"></p><h4>What it does</h4><div class="feat" id="dFeat"></div><h4>Built with</h4><div class="tags" id="dTags"></div>
+ <div class="acts" id="dActs"></div>
+</div></dialog>
+<script>
+const D={
+ design:{t:"Designing for clarity.",d:"Wireframes, visual systems, UX thinking and interfaces that make the next step feel obvious.",c:["Figma","UI / UX","Wireframing","Prototyping","Adobe-Xd","User flows"],p:[["MiraLook","AI fashion experience"],["Career Musketeer","Mobile career guidance concept"]]},
+ build:{t:"Building ideas into interfaces.",d:"Frontend development, interaction and practical product engineering, from component to browser.",c:["React","JavaScript","HTML / CSS","Java","Firebase","Supabase"],p:[["MapMyMemoir","React / Firebase product"],["Velora","AI-powered career platform concept"]]}
+};
+const tool=document.getElementById("tool"),sw=document.getElementById("sw"),tb=document.getElementById("tbody");
+function setMode(m){
+ const x=D[m];tool.dataset.mode=m;sw.setAttribute("aria-checked",m==="build");
+ document.querySelectorAll(".lbl").forEach(l=>l.classList.toggle("on",l.dataset.m===m));
+ tb.innerHTML=`<div><h3>${x.t}</h3><p>${x.d}</p><div class="bubbles">${x.c.map(c=>`<span>${c}</span>`).join("")}</div></div><div><h4>Where I used it</h4>${x.p.map(p=>`<div class="mp"><b>${p[0]}</b><span>${p[1]}</span></div>`).join("")}</div>`;
+ tb.classList.remove("pop");void tb.offsetWidth;tb.classList.add("pop");
+}
+sw.addEventListener("click",()=>setMode(tool.dataset.mode==="design"?"build":"design"));
+document.querySelectorAll(".lbl").forEach(l=>l.addEventListener("click",()=>setMode(l.dataset.m)));
+setMode("design");
+const PR={"velora": {"name": "Velora", "tag": "Product concept", "concept": "Velora is an AI-powered career platform that helps people at every level become job-ready, bringing resume analysis, ATS optimization, skill-gap analysis and personalized interview preparation into one place.", "feats": ["Resume analysis", "ATS optimization", "Skill-gap analysis", "Personalized interview prep","Portfolio Builder"], "tags": ["AI", "Concept"], "live": "https://sanjumeha19.github.io/VELORA/", "code": "https://github.com/sanjumeha19/VELORA"},
+
+"mapmy": {"name": "MapMyMemoir", "tag": "Web app", "concept": "MapMyMemoir is a location-based journaling web application that transforms personal memories into an interactive visual map. It enables users to document experiences, preserve meaningful moments, and revisit their memories through a geographical perspective rather than a traditional journal.", "feats": ["Location-based journaling", "Memories on a visual map", "Geographically organized personal experiences"], "tags": ["React", "Firebase", "Geolocation","HTML"], "live": "https://map-my-memoir-1.onrender.com/", "code": "https://github.com/sanjumeha19/Map_My_Memoir"}, 
+
+"career": {"name": "Career Musketeer", "tag": "Mobile concept", "concept": "Career Musketeer is a career guidance app concept created at the CMR Hackathon in Hyderabad, where it reached the top 100 nationally.", "feats": ["Career guidance concept", "Mobile product design", "Top 100 at CMR Hackathon"], "tags": ["Flutter", "UI/UX"], "live": null, "code": "https://github.com/sanjumeha19/Career_Guidance-App"},
+"miralook": {"name": "MiraLook", "tag": "AI platform", "concept": "MiraLook is an AI-powered fashion platform that helps people discover their perfect look through intelligent outfit recommendations and personalized styling advice.", "feats": ["Outfit recommendations", "Virtual try-on", "Personalized styling advice"], "tags": ["AI", "Figma"], "live": null, "code": "https://github.com/sanjumeha19/MiraLook-AI-Fashion-Chatbot"}, 
+"bmi": {"name": "BMI Calculator", "tag": "Web tool", "concept": "A practical web tool that pairs a BMI calculator with a simple diet-plan experience, built with plain HTML, CSS and JavaScript.", "feats": ["BMI calculation", "Simple diet plan"], "tags": ["HTML", "CSS", "JS"], "live": "https://sanjumeha19.github.io/BMI-Calculator-and-Diet-Plan/", "code": null},
+"eco": {"name": "EcoGuide AI", "tag": "Chatbot", "concept": "EcoGuide AI is a conversational chatbot that helps people make eco-friendly daily decisions, giving simple sustainability advice based on input such as the weather or daily activities.", "feats": ["Conversational chat interface", "Advice based on weather", "Advice based on daily activities"], "tags": ["Voiceflow", "Agentic AI"], "live": "https://creator.voiceflow.com/share/6968f2a4b160203a17c1561f/development", "code": "https://github.com/sanjumeha19/EcoGuide-AI-Green-Habit-Coach"}};
+const dlg=document.getElementById("dlg");
+document.querySelectorAll("button[data-id]").forEach(b=>b.addEventListener("click",()=>{
+ const q=PR[b.dataset.id];
+ dTag.textContent=q.tag;dTitle.textContent=q.name;dText.textContent=q.concept;
+ dFeat.innerHTML=q.feats.map(f=>`<span>${f}</span>`).join("");dTags.innerHTML=q.tags.map(t=>`<span>${t}</span>`).join("");
+ dActs.innerHTML=(q.live?`<a class="b go" href="${q.live}" target="_blank" rel="noopener">Live demo ↗</a>`:"")+(q.code?`<a class="b" href="${q.code}" target="_blank" rel="noopener">View code ↗</a>`:"");
+ dlg.showModal();
+}));
+document.getElementById("dClose").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+const nav=document.getElementById("nav"),nb=document.getElementById("navbtn");
+nb.addEventListener("click",()=>{const o=nav.classList.toggle("open");nb.setAttribute("aria-expanded",o);nb.textContent=o?"Close":"Menu"});
+document.querySelectorAll("#nlinks a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");nb.setAttribute("aria-expanded","false");nb.textContent="Menu"}));
+</script>
+</body>
+</html>
